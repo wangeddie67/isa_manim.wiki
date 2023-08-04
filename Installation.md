@@ -1,12 +1,7 @@
-This project aims to create a well-using framework to generate animations presenting the function of one instruction or an instruction sequence.
-
-The whole project is based on [Manim](https://docs.manim.community/en/stable/index.html), which is a very powerful Python-based animation framework for mathematics and algorithms. Meanwhile, it is very simple to use. Manim has been widely used in education and research.
-
-# Installation
 
 The whole project is developed based on Python3. The required environment can be easily set up.
 
-## Install Manim
+# Install Manim
 
 The process to install Manim in different OS can be found in Page [Installation](https://docs.manim.community/en/stable/installation.html).
 
@@ -24,7 +19,7 @@ sudo apt install python3-pip
 pip3 install manim
 ```
 
-## Clone repository
+# Clone repository
 
 The project repository is stored at https://github.com/wangeddie67/isa_manim. Fellow commands clone the project to local.
 
@@ -36,7 +31,7 @@ git clone git@github.com:wangeddie67/isa_manim.git
 pip3 install -r isa_manim/requirements.txt
 ```
 
-## Import
+# Import
 
 # Generate Documents
 
