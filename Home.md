@@ -1,4 +1,4 @@
 Welcome to the isa_manim wiki!
 
-- [Installation](Installation)
-- [ISA Flow Description](ISA Flow Description)
+- [Installation](https://github.com/wangeddie67/isa_manim/wiki/Installation)
+- [ISA Flow Description](https://github.com/wangeddie67/isa_manim/wiki/ISA-Flow-Description)
