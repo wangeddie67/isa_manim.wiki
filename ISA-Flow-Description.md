@@ -191,6 +191,10 @@ def write_memory(self, addr, data, **kwargs):
 
 `read_memory` reads data of `size` bit since address `addr`, returns one element presents read data. `write_memory` writes data of `size` bit to address `addr`.
 
+# Examples
+
+See [Examples](Examples) for the combination of APIs.
+
 # Advanced topic
 
 - Control reuse of objects
