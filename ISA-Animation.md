@@ -1,6 +1,5 @@
 
-isa_manim provides several animations that appear in ISA frequently so that users do not need to
-choose animations for ISA behaviors.
+isa_manim provides several animations that appear in ISA frequently so that users do not need to choose animations for ISA behaviors.
 
 Animations can be categorized into three types:
 
@@ -8,91 +7,57 @@ Animations can be categorized into three types:
 - Animation for elements, including reading, assigning and replacing elements.
 - Animation for function, including declaring and calling function.
 
-isa_manim provides one function for each kind of animation. Each function accepts related objects 
-and returns Animation.
+isa_manim provides one function for each kind of animation. Each function accepts related objects and returns Animation.
 
-## Animation for registers
+# Animation for registers
 
 Animations for registers include declaring, concatenating and replacing registers, as below:
 
-.. image:: _static/TestRegAnimation_ManimCE_v0.17.3.gif
-  :width: 800
+![TestRegAnimation_ManimCE_v0 17 3](https://github.com/wangeddie67/isa_manim/assets/15147963/0bf3c0f8-5f20-47b9-9aaa-84a07fbc41b6)
 
-:py:func:`isa_manim.isa_animate.predefine_animate.decl_register` declares registers by fading in
-all provided register objects.
+`isa_manim.isa_animate.predefine_animate.decl_register` declares registers by fading in all provided register objects.
 
-:py:func:`isa_manim.isa_animate.predefine_animate.replace_register` replaces the existing register 
-object with a new register object by fading out the old one and fading in the new one. The new
-object can be left/right/center-aligned with the old object.
+`isa_manim.isa_animate.predefine_animate.replace_register` replaces the existing register object with a new register object by fading out the old one and fading in the new one. The new object can be left/right/center-aligned with the old object.
 
-:py:func:`isa_manim.isa_animate.predefine_animate.concat_vector` concatenates registers into one
-new register. Besides a list of existing registers, one new register should be provided. Existing
-registers are moved to the new registers in the order specified by input arguments. The first 
-source register is ordered in the lowest bits.
+`isa_manim.isa_animate.predefine_animate.concat_vector` concatenates registers into one new register. Besides a list of existing registers, one new register should be provided. Existing registers are moved to the new registers in the order specified by input arguments. The first source register is ordered in the lowest bits.
 
-After source registers are ordered in the same location as the new register, the source registers
-are fading out while the new register is fading in.
+After source registers are ordered in the same location as the new register, the source registers are fading out while the new register is fading in.
 
-## Animation for elements
+# Animation for elements
 
 Animations for elements include reading, assigning and replacing elements, as below:
 
-.. image:: _static/TestElemAnimation_ManimCE_v0.17.3.gif
-  :width: 800
+![TestElemAnimation_ManimCE_v0 17 3](https://github.com/wangeddie67/isa_manim/assets/15147963/5941f689-11a7-487d-942d-9907e756dc16)
 
-:py:func:`isa_manim.isa_animate.predefine_animate.read_elem` reads one data element from one 
-register by fading in the provided element at one specified location related to the provided 
-register.
+`isa_manim.isa_animate.predefine_animate.read_elem` reads one data element from one register by fading in the provided element at one specified location related to the provided register.
 
-:py:func:`isa_manim.isa_animate.predefine_animate.assign_elem` assigns one data element to one 
-register by moving the data element to one specified location related to the provided register.
+`isa_manim.isa_animate.predefine_animate.assign_elem` assigns one data element to one register by moving the data element to one specified location related to the provided register.
 
-Both :code:`read_elem` and :code:`assign_elem` apply the location related to one register. If the 
-register is one scalar register, the element covers the lower bits; if the register is one vector
-register, the element covers one specified index in the register.
+Both :code:`read_elem` and :code:`assign_elem` apply the location related to one register. If the register is one scalar register, the element covers the lower bits; if the register is one vector register, the element covers one specified index in the register.
 
-If the register is one two-dimension register, the element is specified by both the index among
-rows and the index within one row. If the index within one row is beyond the range of elements 
-within one register, it overflows to the next register. If there is no next row, the index overflows
-to the first row. Therefore, it is possible to index all elements in one two-dimension register by
-one single index.
+If the register is one two-dimension register, the element is specified by both the index among rows and the index within one row. If the index within one row is beyond the range of elements within one register, it overflows to the next register. If there is no next row, the index overflows to the first row. Therefore, it is possible to index all elements in one two-dimension register by one single index.
 
-:py:func:`isa_manim.isa_animate.predefine_animate.replace_elem` replaces the existing data element 
-object with a new data element object by fading out the old one and fading in the new one. The new
-object can be left/right/center-aligned with the old object.
+`isa_manim.isa_animate.predefine_animate.replace_elem` replaces the existing data element object with a new data element object by fading out the old one and fading in the new one. The new object can be left/right/center-aligned with the old object.
 
-## Animation for functions
+# Animation for functions
 
 Animations for functions include declaring and calling one function, as below:
 
-.. image:: _static/TestFuncAnimation_ManimCE_v0.17.3.gif
-  :width: 800
+![TestFuncAnimation_ManimCE_v0 17 3](https://github.com/wangeddie67/isa_manim/assets/15147963/9c9da57a-9087-409e-878c-3d74976305ab)
 
-:py:func:`isa_manim.isa_animate.predefine_animate.decl_function` declares one function unit by 
-fading in.
+`isa_manim.isa_animate.predefine_animate.decl_function` declares one function unit by fading in.
 
-:py:func:`isa_manim.isa_animate.predefine_animate.function_call` presents how elements pass through
-one function unit in two steps. In the first step, elements are moved to arguments of one function
-unit. In the second step, elements are faded out while one result element is faded in at the 
-location of the result of one function unit.
+`isa_manim.isa_animate.predefine_animate.function_call` presents how elements pass through one function unit in two steps. In the first step, elements are moved to arguments of one function unit. In the second step, elements are faded out while one result element is faded in at the location of the result of one function unit.
 
-## Animation for the memory unit
+# Animation for the memory unit
 
 Animations for memory include declaring one unit and reading/writing memory, as below:
 
-.. image:: _static/TestMemUnitAnimation_ManimCE_v0.17.3.gif
-  :width: 800
+![TestMemUnitAnimation_ManimCE_v0 17 3](https://github.com/wangeddie67/isa_manim/assets/15147963/46c26a19-0188-4147-bfe0-dd13b2a82a0e)
+![TestMemMapAnimation_ManimCE_v0 17 3](https://github.com/wangeddie67/isa_manim/assets/15147963/11d6d9cf-db4b-4382-9061-5e641295477d)
 
-.. image:: _static/TestMemMapAnimation_ManimCE_v0.17.3.gif
-  :width: 800
+`isa_manim.isa_animate.predefine_animate.decl_memory_unit` declares one memory unit by fading in.
 
-:py:func:`isa_manim.isa_animate.predefine_animate.decl_memory_unit` declares one memory unit by
-fading in.
+`isa_manim.isa_animate.predefine_animate.read_memory` presents the animation to read data from memory. The address item is fading out while the data item is fading in. Meanwhile, the memory map is replaced by fading in/out if the old or new memory map is provided.
 
-:py:func:`isa_manim.isa_animate.predefine_animate.read_memory` presents the animation to read data
-from memory. The address item is fading out while the data item is fading in. Meanwhile, the memory
-map is replaced by fading in/out if the old or new memory map is provided.
-
-:py:func:`isa_manim.isa_animate.predefine_animate.write_memory` presents the animation to write data
-to memory. The address item and data item are fading out. Meanwhile, the memory map is replaced by 
-fading in/out if the old or new memory map is provided.
+`isa_manim.isa_animate.predefine_animate.write_memory` presents the animation to write data to memory. The address item and data item are fading out. Meanwhile, the memory map is replaced by fading in/out if the old or new memory map is provided.
