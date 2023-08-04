@@ -10,7 +10,7 @@ isa_manim provides several graphic objects that appear in ISA frequently. These 
 
 Each object is a series of MObject (Text, Rectangle, Eclipse or Arrow) packed into one VGroup.
 
-## Register with one dimension
+# Register with one dimension
 
 `isa_manim.isa_objects.one_dim_reg` presents one register in just one dimension, which can be used for both general-purpose registers and vector registers. 128-bit register with one dimension is as below:
 
@@ -24,7 +24,7 @@ As shown in the above figure, such an object contains two MObject:
 
 The object for registers with one dimension can be assigned a register value, but the object does not show the value in the graphic object.
 
-## Register with two dimension
+# Register with two dimension
 
 `isa_manim.isa_objects.two_dim_reg` presents one register with two dimensions, which can be used for matrix registers in DSA as well as a group of vector registers. Four 128-bit registers are as below:
 
@@ -38,7 +38,7 @@ Each item in `label_text_list` is horizontally aligned with the corresponding it
 
 **Note**: By default, the origin point is located in the center position of the first register in `reg_rect`, which is different from the center position of this object. It is suggested to use function `shift` rather than function `move_to` to change the location of the register.
 
-## Element in register
+# Element in register
 
 `isa_manim.isa_objects.one_dim_reg_elem` presents one element in registers. This object can be used to present data read from/write to one register. For example, one element in one vector register.
 
@@ -52,7 +52,7 @@ As shown in the above figure, such an object contains two MObject:
 
 By default, the origin point is the same as the center position of this object.
 
-## Function call
+# Function call
 
 `isa_manim.isa_objects.func_unit` presents one function call in ISA flow. This object can be used to present one function unit (like floating-point multiply), one operator (like +/-), or one predefined function.
 
@@ -71,7 +71,7 @@ The height of `args_rect`, `func_ellipse` and `res_rect` is 1.0. Hence, the tota
 
 **Note**: By default, the origin point is located in the center position of the first register in `func_ellipse`, which is different from the center position of this object. It is suggested to use function `shift` rather than function `move_to` to change the location of the register.
 
-## Memory unit
+# Memory unit
 
 `isa_manim.isa_object.mem_unit` presents memory access in ISA flow.
 
@@ -87,7 +87,7 @@ The height of the entire memory unit is 6.0 because one memory map object costs 
 
 **Note**: By default, the origin point is located in the center position of the first register in `mem_rect`, which is different from the center position of this object. It is suggested to use function `shift` rather than function `move_to` to change the location of the register.
 
-## Memory map
+# Memory map
 
 `isa_manim.isa_object.mem_map` presents accessed memory addresses by coloring the accessed memory access in a horizontal block.
 
