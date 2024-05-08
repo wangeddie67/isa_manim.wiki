@@ -1,26 +1,24 @@
 
 isa_manim provides several graphic objects that appear in ISA frequently. These objects can be used in animate as MObject provided by Manim.
 
-- `isa_manim.isa_objects.one_dim_reg` presents one register in just one dimension. This object can be used for both general-purpose registers and vector registers.
-- `isa_manim.isa_objects.two_dim_reg` presents one register with two dimensions. This object can be used for matrix registers in DSA.
+- `isa_manim.isa_objects.RegUnit` presents one register. This object can be used for both general-purpose registers, vector registers, and matrix registers.
 - `isa_manim.isa_objects.one_dim_reg_elem` presents one element in registers. This object can be used to present data read from/write to one register. For example, one element in one vector register.
 - `isa_manim.isa_objects.func_unit` presents one function call in ISA flow. This object provides the name of the function, as well as input arguments and output results.
 - `isa_manim.isa_objects.mem_unit` presents the memory access in ISA flow.
-- `isa_manim.isa_objects.mem_map` presents the range of memory access. This object colors the accessed memory addresses.
 
 Each object is a series of MObject (Text, Rectangle, Eclipse or Arrow) packed into one VGroup.
 
-# Register with one dimension
+# Registers
 
-`isa_manim.isa_objects.one_dim_reg` presents one register in just one dimension, which can be used for both general-purpose registers and vector registers. 128-bit register with one dimension is as below:
+`isa_manim.isa_objects.RegUnit` presents one register or a group of register. `RegUnit` can describe general-purpose registers, vector registers and matrix registers.
 
 ![TestOneDimReg_ManimCE_v0 17 3](https://github.com/wangeddie67/isa_manim/assets/15147963/21502338-4a1f-4908-9dd3-6013f326b2bc)
 
-As shown in the above figure, such an object contains two MObject:
-- `reg_rect` presents the register, whose width presents the bit width of the register. By default, 1.0 in the scene means 8 bits in the register.
+As shown in the above figure, such an object contains several objects:
+- `reg_rect` presents the register, whose width presents the bit width of the register, and whose height presents the number of register.. By default, 1.0 in the scene means 8 bits in the register.
 - `label_text` presents the name of the register, whose right boundary is close to the left boundary of `reg_rect`.
 
-**Note**: By default, the origin point is located in the center position of `reg_rect`, which is different from the center position of this object. It is suggested to use function `shift` rather than function `move_to` to change the location of the register.
+> **Note**: By default, the origin point is located in the center position of `reg_rect`, which is different from the center position of this object. It is suggested to use function `shift` rather than function `move_to` to change the location of the register.
 
 The object for registers with one dimension can be assigned a register value, but the object does not show the value in the graphic object.
 
