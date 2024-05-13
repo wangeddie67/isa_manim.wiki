@@ -1,1 +1,1 @@
-# Welcome to Manim for ISA
+Welcome to Manim for ISA
